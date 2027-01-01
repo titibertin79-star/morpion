@@ -15,11 +15,20 @@ console.log("1   . | . | .")
 console.log("2   . | . | .")
 console.log("3   . | . | .")
 
-console.log("c'est ton tour, " + nom + " !");
+console.log("c'est au tour de " + nom + " de jouer !");
+function demanderCase() {
 rl.question("choisi ta case (A1, B1 ect): ", (caseChoisie) => {
   console.log("Tu as choisi " + caseChoisie);
-  rl.close();
+  const caseAccepts = ["A1","B1","C1","A2","B2","C2","A3","B3","C3"]
+  if (caseAccepts.includes(caseChoisie.toUpperCase())){
+    console.log("bon choix");
+    rl.close();
+  } else {console.log("je ne connais pas cette case");
+    demanderCase();
+  }
 });
+}
+demanderCase();
 })
 })
 
