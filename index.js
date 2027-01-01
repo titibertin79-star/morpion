@@ -10,10 +10,11 @@ rl.question("entrez le nom du joueur 1 ", (nom) => {
   console.log("Tu t'appelle : " + nom);
   rl.question ("entrez le nom du joueur 2", (nom2) =>{
     console.log ("il s'appelle : " + nom2 )
+    const grille = [".", ".", ".",".",".",".",".",".","."];
     console.log("    A   B   C")
-console.log("1   . | . | .")
-console.log("2   . | . | .")
-console.log("3   . | . | .")
+console.log("1   " + grille[0] + " | " + grille[1] + " | " + grille[2])
+console.log("2   " + grille[3] + " | " + grille[4] + " | " + grille[5])
+console.log("3   " + grille[6] + " | " + grille[7] + " | " + grille[8])
 
 console.log("c'est au tour de " + nom + " de jouer !");
 function demanderCase() {
@@ -22,6 +23,12 @@ rl.question("choisi ta case (A1, B1 ect): ", (caseChoisie) => {
   const caseAccepts = ["A1","B1","C1","A2","B2","C2","A3","B3","C3"]
   if (caseAccepts.includes(caseChoisie.toUpperCase())){
     console.log("bon choix");
+   const numero = (caseAccepts.indexOf( caseChoisie.toUpperCase() ));
+   grille[numero] = "X";
+   console.log("    A   B   C")
+console.log("1   " + grille[0] + " | " + grille[1] + " | " + grille[2])
+console.log("2   " + grille[3] + " | " + grille[4] + " | " + grille[5])
+console.log("3   " + grille[6] + " | " + grille[7] + " | " + grille[8])
     rl.close();
   } else {console.log("je ne connais pas cette case");
     demanderCase();
@@ -31,6 +38,7 @@ rl.question("choisi ta case (A1, B1 ect): ", (caseChoisie) => {
 demanderCase();
 })
 })
+
 
 
 
