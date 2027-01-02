@@ -17,6 +17,7 @@ console.log("2   " + grille[3] + " | " + grille[4] + " | " + grille[5])
 console.log("3   " + grille[6] + " | " + grille[7] + " | " + grille[8])
 
 console.log("c'est au tour de " + nom + " de jouer !");
+  let symbole = "X";
 function demanderCase() {
 rl.question("choisi ta case (A1, B1 ect): ", (caseChoisie) => {
   console.log("Tu as choisi " + caseChoisie);
@@ -24,12 +25,17 @@ rl.question("choisi ta case (A1, B1 ect): ", (caseChoisie) => {
   if (caseAccepts.includes(caseChoisie.toUpperCase())){
     console.log("bon choix");
    const numero = (caseAccepts.indexOf( caseChoisie.toUpperCase() ));
-   grille[numero] = "X";
+   grille[numero] = symbole;
    console.log("    A   B   C")
 console.log("1   " + grille[0] + " | " + grille[1] + " | " + grille[2])
 console.log("2   " + grille[3] + " | " + grille[4] + " | " + grille[5])
 console.log("3   " + grille[6] + " | " + grille[7] + " | " + grille[8])
-    rl.close();
+if (symbole === "X") {
+  symbole = "O"
+} else {
+  symbole = "X";
+}
+   demanderCase();
   } else {console.log("je ne connais pas cette case");
     demanderCase();
   }
